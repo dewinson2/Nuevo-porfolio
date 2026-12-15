@@ -10,5 +10,6 @@ import { Cards, Card } from '../types/interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProyectsComponent {
-  cards: Card[] = Cards;
+  readonly featured: Card | undefined = Cards.find(c => c.featured);
+  readonly others: Card[] = Cards.filter(c => !c.featured);
 }

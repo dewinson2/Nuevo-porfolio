@@ -1,20 +1,43 @@
-<section id="sobre-mi" class="py-16 scroll-m-20 dark:text- dark:text-background">
+<section id="sobre-mi" class="py-16 scroll-m-20">
     <div class="max-w-5xl mx-auto px-4">
-        <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
-            <span class="text-gray-400">
-                <img src="User.svg" alt="" role="presentation" aria-hidden="true" width="28" height="28" loading="lazy" class="block dark:hidden">
-                <img src="UserOscuro.svg" alt="" role="presentation" aria-hidden="true" width="28" height="28" loading="lazy" class="hidden dark:block">
+        <h2 class="text-3xl font-bold mb-10 flex items-center gap-2 text-zinc-900 dark:text-slate-100">
+            <span>
+                <img src="User.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="block dark:hidden">
+                <img src="UserOscuro.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="hidden dark:block">
             </span>
             Sobre mí
         </h2>
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div class="relative aspect-square">
-                <img ngSrc="hola.webp" alt="Ilustración de saludo" fill class="object-contain">
+        <div class="grid md:grid-cols-[2fr_3fr] gap-10 items-center">
+            <div class="relative aspect-square max-w-[320px] mx-auto w-full">
+                <img ngSrc="hola.webp" alt="" fill sizes="320px" class="object-contain">
             </div>
-            <div>
-                <p class="text-backgroundDark dark:text-background force:text-lg mb-4">
-                   Mi nombre es <span class="text-primary">Dewinson Cruz</span> Desarrollador Frontend con 2 años de experiencia en la creación de aplicaciones web modernas y responsivas. Me apasiona la tecnología y la programación, y disfruto aprendiendo nuevas tecnologías y mejorando mis habilidades. Soy un apasionado de la programación y siempre estoy buscando nuevos desafíos y oportunidades para crecer profesionalmente.
+            <div class="space-y-5">
+                <p class="text-lg">
+                    Soy <span class="text-primary font-semibold">Dewinson Cruz</span>, ingeniero frontend especializado en Angular.
+                    Me gusta el software que resuelve problemas de negocio de verdad: facturación con NCF e ITBIS,
+                    inventario, permisos por rol, datos que no se mezclan entre empresas.
                 </p>
+                <p class="text-lg">
+                    Vengo de estudiar Matemáticas, y eso se nota en cómo pienso la arquitectura: módulos con límites
+                    claros, reglas explícitas y pruebas que demuestran que el sistema hace lo que dice.
+                    Busco un equipo donde aportar en Angular y crecer en producto y backend.
+                </p>
+
+                <dl class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+                    <div class="rounded-xl p-4 bg-white/70 dark:bg-zinc-900/60 ring-1 ring-zinc-200 dark:ring-zinc-800">
+                        <dt class="font-bold text-zinc-900 dark:text-slate-100 mb-2">Formación</dt>
+                        <dd class="text-zinc-700 dark:text-slate-300">UNPHU — Estudios en Matemáticas</dd>
+                        <dd class="text-zinc-700 dark:text-slate-300">ITLA — Certificación en Desarrollo Backend</dd>
+                        <dd class="text-zinc-700 dark:text-slate-300">Ademass — Certificación Frontend (Angular y React), con pasantía (2024)</dd>
+                    </div>
+                    <div class="rounded-xl p-4 bg-white/70 dark:bg-zinc-900/60 ring-1 ring-zinc-200 dark:ring-zinc-800">
+                        <dt class="font-bold text-zinc-900 dark:text-slate-100 mb-2">Idiomas</dt>
+                        <dd class="text-zinc-700 dark:text-slate-300">Español — nativo</dd>
+                        <dd class="text-zinc-700 dark:text-slate-300">Inglés — B1 (lectura técnica y comunicación escrita fluida)</dd>
+                        <dt class="font-bold text-zinc-900 dark:text-slate-100 mt-3 mb-1">Ubicación</dt>
+                        <dd class="text-zinc-700 dark:text-slate-300">Santo Domingo, RD · remoto</dd>
+                    </div>
+                </dl>
             </div>
         </div>
     </div>

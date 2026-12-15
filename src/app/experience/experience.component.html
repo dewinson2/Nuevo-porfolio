@@ -2,39 +2,47 @@
     <div class="max-w-5xl mx-auto px-4">
         <h2 class="text-3xl font-bold mb-12 flex items-center gap-2 text-zinc-900 dark:text-slate-100">
             <span>
-                <img src="Briefcase.svg" alt="Icono de experiencia laboral" width="28" height="28" loading="lazy" class="block dark:hidden">
-                <img src="BriefcaseOscuro.svg" alt="Icono de experiencia laboral" width="28" height="28" loading="lazy" class="hidden dark:block">
+                <img src="Briefcase.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="block dark:hidden">
+                <img src="BriefcaseOscuro.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="hidden dark:block">
             </span>
-            Experiencia laboral
+            Experiencia
         </h2>
-        <div class="relative border-l border-zinc-300 dark:border-zinc-700 space-y-12">
+        <ol class="relative border-l border-zinc-300 dark:border-zinc-700 space-y-12">
             @for (item of experiences; track item.id) {
-            <div class="relative pl-10">
-                <div class="absolute -left-[5px] mt-1.5 h-3 w-3 rounded-full border-2 border-primary bg-backgroundDark"></div>
-                <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 md:gap-8">
-                    <!-- Columna izquierda -->
+            <li class="relative pl-8 md:pl-10">
+                <div class="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background dark:bg-backgroundDark" aria-hidden="true"></div>
+                <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-3 md:gap-8">
                     <div>
                         <h3 class="text-xl font-bold mb-1 text-primary">{{item.position}}</h3>
-                        <div class="flex flex-col text-sm mt-1 gap-0.5">
+                        <div class="flex flex-col text-sm gap-0.5">
                             <span class="font-semibold text-zinc-800 dark:text-slate-200">{{item.company}}</span>
+                            @if (item.type) {
+                            <span class="text-zinc-500 dark:text-slate-400">{{item.type}}</span>
+                            }
                             <span class="text-zinc-500 dark:text-slate-400">{{item.startDate}} – {{item.endDate}}</span>
                         </div>
                     </div>
 
-                    <!-- Columna derecha -->
-                    <div class="space-y-4">
-                        <p class="text-zinc-700 dark:text-slate-300 leading-relaxed font-medium">
-                            {{item.description}}
-                        </p>
-                        @if (item.url) {
-                        <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm text-primary hover:opacity-75 transition-opacity" [attr.aria-label]="'Saber más sobre ' + item.company + ' (abre en nueva pestaña)'">
-                            Saber más
-                        </a>
+                    <div class="space-y-3">
+                        <p class="text-zinc-700 dark:text-slate-300 leading-relaxed font-medium">{{item.description}}</p>
+                        @if (item.bullets?.length) {
+                        <ul class="list-disc pl-5 space-y-1.5 text-zinc-700 dark:text-slate-300 marker:text-primary">
+                            @for (b of item.bullets; track $index) {
+                            <li class="leading-relaxed">{{b}}</li>
+                            }
+                        </ul>
+                        }
+                        @if (item.stack?.length) {
+                        <ul class="flex flex-wrap gap-2 pt-1" aria-label="Tecnologías">
+                            @for (s of item.stack; track s) {
+                            <li class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">{{s}}</li>
+                            }
+                        </ul>
                         }
                     </div>
                 </div>
-            </div>
+            </li>
             }
-        </div>
+        </ol>
     </div>
 </section>

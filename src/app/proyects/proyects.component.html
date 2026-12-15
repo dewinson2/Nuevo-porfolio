@@ -1,14 +1,20 @@
 <section id="proyectos" class="py-16 scroll-m-20 dark:text-background">
     <div class="max-w-5xl mx-auto px-4">
-        <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
-            <span class="text-gray-400">
-                <img src="Code.svg" alt="Icono de proyectos" width="28" height="28" loading="lazy" class="block dark:hidden">
-                <img src="CodeOscuro.svg" alt="Icono de proyectos" width="28" height="28" loading="lazy" class="hidden dark:block">
+        <h2 class="text-3xl font-bold mb-3 flex items-center gap-2 text-zinc-900 dark:text-slate-100">
+            <span>
+                <img src="Code.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="block dark:hidden">
+                <img src="CodeOscuro.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" class="hidden dark:block">
             </span>
-            Proyectos
+            Proyectos y open source
         </h2>
+        <p class="mb-10 text-zinc-600 dark:text-slate-400">Productos reales, backend con arquitectura seria y contribuciones a la comunidad Angular.</p>
+
+        @if (featured) {
+            <app-card [card]="featured" class="block mb-6"></app-card>
+        }
+
         <div class="grid md:grid-cols-2 gap-6">
-            @for (card of cards; track card.id) {
+            @for (card of others; track card.id) {
                 <app-card [card]="card"></app-card>
             }
         </div>

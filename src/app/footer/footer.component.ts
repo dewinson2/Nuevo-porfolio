@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { PROFILE } from '../types/interfaces';
 
 @Component({
   selector: 'app-footer',
@@ -8,18 +9,6 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FooterComponent {
-  openLinkedIn(): void {
-    window.open(
-      'https://www.linkedin.com/in/dewinson-manuel-cruz-familia-7685682a1',
-      '_blank',
-      'noopener,noreferrer'
-    );
-  }
-  openMail(): void {
-    window.open(
-      'mailto:dewinson12@gmail.com',
-      '_blank',
-      'noopener,noreferrer'
-    );
-  }
+  readonly profile = PROFILE;
+  readonly year = new Date().getFullYear();
 }

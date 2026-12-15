@@ -1,67 +1,64 @@
-<div class="max-w-md text-black rounded-3xl overflow-hidden relative border border-white/10 shadow-xl dark:text-background">
-    <!-- Borde superior azul -->
-    <div class="absolute top-0 left-6 right-6 h-1.5 bg-blue-500 rounded-b-md"></div>
+<article
+    class="h-full flex flex-col rounded-3xl overflow-hidden relative bg-white/80 dark:bg-zinc-900/70 ring-1 shadow-lg text-zinc-900 dark:text-slate-100"
+    [class]="card.featured ? 'ring-2 ring-primary' : 'ring-zinc-200 dark:ring-zinc-800'">
 
-    <!-- Imagen del proyecto -->
-    <div class="relative w-full h-[225px] overflow-hidden border-b border-white/10">
-        <img
-            [ngSrc]="card.imageUrl"
-            [alt]="card.title"
-            fill
-            class="object-cover hover:scale-105 transition-transform duration-300"
-        />
+    @if (card.imageUrl) {
+    <div class="relative w-full h-[200px] overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
+        <img [ngSrc]="card.imageUrl" [alt]="'Captura de ' + card.title" fill sizes="(min-width: 768px) 480px, 100vw"
+            class="object-cover hover:scale-105 transition-transform duration-300" />
     </div>
+    } @else {
+    <div class="h-1.5 w-full bg-gradient-to-r from-primary to-fuchsia-500" aria-hidden="true"></div>
+    }
 
-    <!-- Contenido -->
-    <div class="p-6 space-y-4.5">
-        <!-- Título del proyecto -->
-        <h3 class="text-2xl font-bold leading-tight bg-gradient-to-r from-black to-primary bg-clip-text text-transparent dark:text-background">
-            {{card.title}}
-        </h3>
+    <div class="p-6 flex flex-col gap-4 flex-1">
+        <div>
+            @if (card.featured) {
+            <span class="inline-block mb-2 px-2.5 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wide bg-primary text-white dark:text-zinc-900">Proyecto destacado</span>
+            }
+            <h3 class="text-2xl font-bold leading-tight">{{card.title}}</h3>
+            @if (card.subtitle) {
+            <p class="mt-1 text-sm font-medium text-primary">{{card.subtitle}}</p>
+            }
+        </div>
 
-        <!-- Skills -->
-        <div class="flex flex-wrap gap-3">
+        <p class="leading-relaxed">{{card.description}}</p>
+
+        @if (card.highlights?.length) {
+        <ul class="list-disc pl-5 space-y-1.5 marker:text-primary text-zinc-700 dark:text-slate-300" [class]="card.featured ? 'md:columns-2 md:gap-8' : ''">
+            @for (h of card.highlights; track $index) {
+            <li class="leading-relaxed break-inside-avoid mb-1.5">{{h}}</li>
+            }
+        </ul>
+        }
+
+        <ul class="flex flex-wrap gap-2" aria-label="Tecnologías">
             @for (cat of card.category; track cat.id) {
-            <span class="px-4 py-1 rounded-full border border-primary text-primary text-sm hover:border-blue-400/50 transition-all">
-                {{cat.name}}
+            <li class="px-3 py-0.5 rounded-full border border-primary text-primary text-sm">{{cat.name}}</li>
+            }
+        </ul>
+
+        <div class="mt-auto pt-2 flex flex-wrap items-center gap-3">
+            @if (card.githubUrl) {
+            <a [href]="card.githubUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary"
+                [attr.aria-label]="'Ver código de ' + card.title + ' en GitHub (abre en nueva pestaña)'">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                Código
+            </a>
+            }
+            @if (card.previewUrl) {
+            <a [href]="card.previewUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary"
+                [attr.aria-label]="'Abrir ' + card.title + ' (abre en nueva pestaña)'">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                Ver en vivo
+            </a>
+            }
+            @if (card.note) {
+            <span class="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-slate-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                {{card.note}}
             </span>
             }
         </div>
-
-        <!-- Descripción -->
-        <p class="leading-relaxed">
-            {{card.description}}
-        </p>
-
-        <div class="flex gap-4">
-            @if (card.githubUrl) {
-            <a
-                [href]="card.githubUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center px-6 py-3 rounded-xl border transition-all group"
-                [attr.aria-label]="'Ver código de ' + card.title + ' en GitHub (abre en nueva pestaña)'"
-            >
-                <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                <span class="font-medium">View Code</span>
-            </a>
-            }
-
-            @if (card.previewUrl) {
-            <a
-                [href]="card.previewUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center px-6 py-3 rounded-xl border transition-all group"
-                [attr.aria-label]="'Ver preview de ' + card.title + ' (abre en nueva pestaña)'"
-            >
-                <img src="Link.svg" alt="Icono de enlace" width="20" height="20" loading="lazy" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform block dark:hidden">
-                <img src="LinkOscuro.svg" alt="Icono de enlace" width="20" height="20" loading="lazy" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform hidden dark:block">
-                <span class="font-medium">Preview</span>
-            </a>
-            }
-        </div>
     </div>
-</div>
+</article>
