@@ -4,7 +4,7 @@
 
     @if (card.imageUrl) {
     <div class="relative w-full h-[200px] overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
-        <img [ngSrc]="card.imageUrl" [alt]="'Captura de ' + card.title" fill sizes="(min-width: 768px) 480px, 100vw"
+        <img [ngSrc]="card.imageUrl" [alt]="'Captura de ' + card.title" fill sizes="(min-width: 768px) 50vw, 100vw"
             class="object-cover hover:scale-105 transition-transform duration-300" />
     </div>
     } @else {

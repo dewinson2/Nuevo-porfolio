@@ -12,13 +12,19 @@ export const PROFILE = {
   cv: 'CV-Dewinson-Cruz.pdf',
 };
 
+/** Empecé profesionalmente en enero de 2023; los años se calculan solos. */
+const CAREER_START = new Date(2023, 0, 1);
+const monthsOfExperience =
+  (new Date().getFullYear() - CAREER_START.getFullYear()) * 12 + (new Date().getMonth() - CAREER_START.getMonth());
+export const YEARS_OF_EXPERIENCE = Math.round(monthsOfExperience / 12);
+
 export interface Highlight {
   value: string;
   label: string;
 }
 
 export const HIGHLIGHTS: Highlight[] = [
-  { value: '3+ años', label: 'construyendo apps empresariales con Angular' },
+  { value: `${YEARS_OF_EXPERIENCE} años`, label: 'construyendo apps empresariales con Angular' },
   { value: 'SaaS propio', label: 'en producción con un cliente que paga' },
   { value: 'Open source', label: 'PRs aceptados en Optimus UI (fork de PrimeNG)' },
 ];
@@ -148,6 +154,23 @@ export const Cards: Card[] = [
     ],
   },
   {
+    id: 7,
+    title: 'CxC Colmado',
+    subtitle: 'Full stack · Cuentas por cobrar',
+    description: 'App para llevar el fiado de un colmado: el colmadero registra cargos y abonos, y cada cliente entra con su cuenta a ver su deuda.',
+    highlights: [
+      'Dos roles con JWT (colmadero y cliente); cada cliente solo ve su propia cuenta.',
+      'Reportes de total por cobrar, cobrado del día y del mes, y mayores deudores.',
+    ],
+    note: 'Código privado · demo bajo solicitud',
+    category: [
+      { id: 1, name: 'Angular 20' },
+      { id: 2, name: 'Signals' },
+      { id: 3, name: 'Express' },
+      { id: 4, name: 'SQLite' },
+    ],
+  },
+  {
     id: 4,
     title: 'Angular Editor',
     subtitle: 'Editor de código de escritorio',
@@ -170,6 +193,18 @@ export const Cards: Card[] = [
     category: [
       { id: 1, name: 'Next.js' },
       { id: 2, name: 'TypeScript' },
+      { id: 3, name: 'Tailwind CSS' },
+    ],
+  },
+  {
+    id: 8,
+    title: 'Escaque 64',
+    subtitle: 'Sitio web · club de ajedrez',
+    description: 'Sitio para un club de ajedrez local con torneos, eventos, noticias, sección para niños y donaciones, con tema claro/oscuro.',
+    note: 'Código privado',
+    category: [
+      { id: 1, name: 'Next.js 16' },
+      { id: 2, name: 'React 19' },
       { id: 3, name: 'Tailwind CSS' },
     ],
   },
