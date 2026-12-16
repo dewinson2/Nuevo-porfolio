@@ -1,81 +1,36 @@
-# Porfolio
+# Portfolio — Dewinson Cruz
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.5.
+Portfolio personal de **Dewinson Cruz**, Frontend Engineer (Angular) · Full Stack con NestJS.
 
-## Development server
+🌐 **[dewinson.dev](https://dewinson.dev)** · 📄 [CV](https://dewinson.dev/CV-Dewinson-Cruz.pdf) · 💼 [LinkedIn](https://www.linkedin.com/in/dewinson-manuel-cruz-familia-7685682a1) · 🐙 [GitHub](https://github.com/dewinsonbusiness)
 
-To start a local development server, run:
+## Stack
 
-```bash
-ng serve
+- **Angular 21**: standalone components, `@defer` por sección, `NgOptimizedImage` y `OnPush`
+- **SSR + prerender** con `@angular/ssr`, para que el HTML llegue completo a buscadores y redes
+- **Tailwind CSS 4** con modo claro/oscuro, que respeta la preferencia del sistema y la guarda
+- **SEO**: Open Graph, Twitter Card, JSON-LD `Person`, `sitemap.xml` y `robots.txt`
+- **Accesibilidad**: enlace para saltar al contenido, foco visible, `aria-*` en navegación y enlaces externos
+
+## Estructura
+
+```
+src/app/
+├── types/interfaces.ts   ← todo el contenido (perfil, experiencia, proyectos, skills)
+├── header/               ← hero + logros clave + CTA (CV, contacto)
+├── experience/           ← línea de tiempo
+├── proyects/ + card/     ← proyecto destacado + rejilla
+├── skills/               ← habilidades agrupadas
+├── about-me/             ← perfil, formación e idiomas
+└── footer/               ← contacto
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Para actualizar el contenido basta con editar `src/app/types/interfaces.ts`. Para el CV, reemplaza `public/CV-Dewinson-Cruz.pdf`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
+npm run build      # salida en dist/porfolio (no se versiona)
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
- tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        border: "hsl(var(--border))",
-                        input: "hsl(var(--input))",
-                        ring: "hsl(var(--ring))",
-                        background: "hsl(var(--background))",
-                        foreground: "hsl(var(--foreground))",
-                        primary: {
-                            DEFAULT: "hsl(var(--primary))",
-                            foreground: "hsl(var(--primary-foreground))"
-                        },
-                        secondary: {
-                            DEFAULT: "hsl(var(--secondary))",
-                            foreground: "hsl(var(--secondary-foreground))"
-                        },
-                    }
-                }
-            }
-        }

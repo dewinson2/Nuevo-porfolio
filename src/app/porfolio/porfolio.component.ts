@@ -5,10 +5,11 @@ import { ExperienceComponent } from '../experience/experience.component';
 import { ProyectsComponent } from '../proyects/proyects.component';
 import { AboutMeComponent } from '../about-me/about-me.component';
 import { FooterComponent } from '../footer/footer.component';
+import { SkillsComponent } from '../skills/skills.component';
 
 @Component({
   selector: 'app-porfolio',
-  imports: [NavComponent, HeaderComponent, ExperienceComponent, ProyectsComponent, AboutMeComponent, FooterComponent],
+  imports: [NavComponent, HeaderComponent, ExperienceComponent, ProyectsComponent, SkillsComponent, AboutMeComponent, FooterComponent],
   templateUrl: './porfolio.component.html',
   styleUrl: './porfolio.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush

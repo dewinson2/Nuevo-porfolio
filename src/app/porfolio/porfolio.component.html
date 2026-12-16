@@ -24,6 +24,12 @@
   }
 
   @defer (on viewport; prefetch on idle) {
+    <app-skills></app-skills>
+  } @placeholder {
+    <div class="py-16 min-h-[300px]" aria-hidden="true"></div>
+  }
+
+  @defer (on viewport; prefetch on idle) {
     <app-about-me></app-about-me>
   } @placeholder {
     <div class="py-16 min-h-[300px]" aria-hidden="true"></div>
